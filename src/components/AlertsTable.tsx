@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle, Clock, XCircle, Eye } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Clock, Eye } from 'lucide-react';
 
 export interface Alert {
   id: string;

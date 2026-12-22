@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { ClerkProvider, SignedIn, SignedOut, SignIn, useUser } from '@clerk/clerk-react';
+import { ClerkProvider, SignedIn, SignedOut, useUser } from '@clerk/clerk-react';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import { Loader2 } from 'lucide-react';
@@ -24,11 +24,16 @@ function AppRoutes() {
   return (
     <Routes>
       <Route
-        path="/login"
+        path="/login/*"
         element={
-          <SignedIn>
-            <Navigate to="/dashboard" replace />
-          </SignedIn>
+          <>
+            <SignedIn>
+              <Navigate to="/dashboard" replace />
+            </SignedIn>
+            <SignedOut>
+              <LoginPage />
+            </SignedOut>
+          </>
         }
       />
       <Route
@@ -39,9 +44,7 @@ function AppRoutes() {
               <DashboardPage />
             </SignedIn>
             <SignedOut>
-              <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-                <SignIn routing="path" path="/login" />
-              </div>
+              <Navigate to="/login" replace />
             </SignedOut>
           </ProtectedRoute>
         }

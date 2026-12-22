@@ -11,7 +11,6 @@ import {
   Activity,
   Battery,
   ShieldAlert,
-  TrendingUp,
 } from 'lucide-react';
 
 interface Device {
@@ -24,7 +23,8 @@ interface Device {
   last_heartbeat: string;
 }
 
-const DUMMY_ALERTS: Alert[] = [
+// Sample data. Alerts are not loaded from the database yet.
+const SAMPLE_ALERTS: Alert[] = [
   {
     id: '1',
     triggered_at: new Date(Date.now() - 2 * 60000).toISOString(),
@@ -80,7 +80,7 @@ export default function DashboardPage() {
   const [activeView, setActiveView] = useState('dashboard');
   const [modalOpen, setModalOpen] = useState(false);
   const [devices, setDevices] = useState<Device[]>([]);
-  const [alerts, setAlerts] = useState<Alert[]>(DUMMY_ALERTS);
+  const [alerts, setAlerts] = useState<Alert[]>(SAMPLE_ALERTS);
   const [loading, setLoading] = useState(true);
 
   const fetchDevices = useCallback(async () => {
@@ -92,13 +92,13 @@ export default function DashboardPage() {
       .order('created_at', { ascending: false });
     if (data) setDevices(data);
     setLoading(false);
-  }, [user?.id]);
+  }, [user]);
 
   useEffect(() => {
     fetchDevices();
   }, [fetchDevices]);
 
-  const handleAcknowledge = async (id: string) => {
+  const handleAcknowledge = (id: string) => {
     setAlerts((prev) =>
       prev.map((a) => (a.id === id ? { ...a, status: 'acknowledged' } : a))
     );
@@ -107,6 +107,10 @@ export default function DashboardPage() {
   const activeAlerts = alerts.filter((a) => a.status === 'active').length;
   const totalDevices = devices.length;
   const onlineDevices = devices.filter((d) => d.status === 'active').length;
+
+  const averageBattery = totalDevices
+    ? `${Math.round(devices.reduce((sum, d) => sum + d.battery_level, 0) / totalDevices)}%`
+    : '--';
 
   const stats = [
     {
@@ -134,9 +138,9 @@ export default function DashboardPage() {
       border: 'border-emerald-500/20',
     },
     {
-      label: 'System Health',
-      value: '98.2%',
-      icon: TrendingUp,
+      label: 'Average Battery',
+      value: averageBattery,
+      icon: Battery,
       color: 'text-amber-400',
       bg: 'bg-amber-500/10',
       border: 'border-amber-500/20',

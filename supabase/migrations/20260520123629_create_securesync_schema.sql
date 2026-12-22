@@ -1,32 +1,4 @@
-/*
-  # SecureSync - Initial Schema
-
-  1. New Tables
-    - `devices`
-      - `id` (uuid, primary key)
-      - `user_id` (uuid, references auth.users)
-      - `name` (text, device name)
-      - `sensor_type` (text, type of sensor e.g. vibration, motion, contact)
-      - `location` (text, physical location of device)
-      - `status` (text, active/inactive/maintenance)
-      - `battery_level` (integer, 0-100)
-      - `last_heartbeat` (timestamptz, last communication)
-      - `created_at` (timestamptz)
-    - `alerts`
-      - `id` (uuid, primary key)
-      - `device_id` (uuid, references devices)
-      - `user_id` (uuid, references auth.users)
-      - `sensor_type` (text, type that triggered alert)
-      - `severity` (text, low/medium/high/critical)
-      - `message` (text, alert description)
-      - `status` (text, active/acknowledged/resolved)
-      - `triggered_at` (timestamptz)
-      - `acknowledged_at` (timestamptz, nullable)
-
-  2. Security
-    - Enable RLS on both tables
-    - Users can only CRUD their own devices and alerts
-*/
+-- SecureSync tables: devices and alerts
 
 CREATE TABLE IF NOT EXISTS devices (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
