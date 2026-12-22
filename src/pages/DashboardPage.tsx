@@ -23,7 +23,7 @@ interface Device {
   last_heartbeat: string;
 }
 
-// Sample data. Alerts are not loaded from the database yet.
+// Sample data
 const SAMPLE_ALERTS: Alert[] = [
   {
     id: '1',
